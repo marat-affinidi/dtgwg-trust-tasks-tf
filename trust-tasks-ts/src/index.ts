@@ -1735,6 +1735,9 @@ export import KeyRecordShared_v0_4 = _KeyRecordShared_v0_4;
 import * as _KeyRecordShared_v0_5 from "./keys/_shared/0.5/key-record.js";
 /** @deprecated The prebuilt specification modules will be removed: pin the tasks you use with the `trust-tasks` CLI, generate them with `@openvtc/trust-tasks-gen`, and import the runtime from `@openvtc/trust-tasks/runtime` (GETTING-STARTED.md). */
 export import KeyRecordShared_v0_5 = _KeyRecordShared_v0_5;
+import * as _KeyRecordShared_v0_6 from "./keys/_shared/0.6/key-record.js";
+/** @deprecated The prebuilt specification modules will be removed: pin the tasks you use with the `trust-tasks` CLI, generate them with `@openvtc/trust-tasks-gen`, and import the runtime from `@openvtc/trust-tasks/runtime` (GETTING-STARTED.md). */
+export import KeyRecordShared_v0_6 = _KeyRecordShared_v0_6;
 import * as _KeysCreate_v0_1 from "./keys/create/0.1/payload.js";
 /** @deprecated The prebuilt specification modules will be removed: pin the tasks you use with the `trust-tasks` CLI, generate them with `@openvtc/trust-tasks-gen`, and import the runtime from `@openvtc/trust-tasks/runtime` (GETTING-STARTED.md). */
 export import KeysCreate_v0_1 = _KeysCreate_v0_1;
@@ -1750,6 +1753,9 @@ export import KeysCreate_v0_4 = _KeysCreate_v0_4;
 import * as _KeysCreate_v0_5 from "./keys/create/0.5/payload.js";
 /** @deprecated The prebuilt specification modules will be removed: pin the tasks you use with the `trust-tasks` CLI, generate them with `@openvtc/trust-tasks-gen`, and import the runtime from `@openvtc/trust-tasks/runtime` (GETTING-STARTED.md). */
 export import KeysCreate_v0_5 = _KeysCreate_v0_5;
+import * as _KeysCreate_v0_6 from "./keys/create/0.6/payload.js";
+/** @deprecated The prebuilt specification modules will be removed: pin the tasks you use with the `trust-tasks` CLI, generate them with `@openvtc/trust-tasks-gen`, and import the runtime from `@openvtc/trust-tasks/runtime` (GETTING-STARTED.md). */
+export import KeysCreate_v0_6 = _KeysCreate_v0_6;
 import * as _KeysDeriveAndSignDocument_v0_1 from "./keys/derive-and-sign-document/0.1/payload.js";
 /** @deprecated The prebuilt specification modules will be removed: pin the tasks you use with the `trust-tasks` CLI, generate them with `@openvtc/trust-tasks-gen`, and import the runtime from `@openvtc/trust-tasks/runtime` (GETTING-STARTED.md). */
 export import KeysDeriveAndSignDocument_v0_1 = _KeysDeriveAndSignDocument_v0_1;
@@ -1816,6 +1822,9 @@ export import KeysList_v0_5 = _KeysList_v0_5;
 import * as _KeysList_v0_6 from "./keys/list/0.6/payload.js";
 /** @deprecated The prebuilt specification modules will be removed: pin the tasks you use with the `trust-tasks` CLI, generate them with `@openvtc/trust-tasks-gen`, and import the runtime from `@openvtc/trust-tasks/runtime` (GETTING-STARTED.md). */
 export import KeysList_v0_6 = _KeysList_v0_6;
+import * as _KeysList_v0_7 from "./keys/list/0.7/payload.js";
+/** @deprecated The prebuilt specification modules will be removed: pin the tasks you use with the `trust-tasks` CLI, generate them with `@openvtc/trust-tasks-gen`, and import the runtime from `@openvtc/trust-tasks/runtime` (GETTING-STARTED.md). */
+export import KeysList_v0_7 = _KeysList_v0_7;
 import * as _KeysRename_v0_1 from "./keys/rename/0.1/payload.js";
 /** @deprecated The prebuilt specification modules will be removed: pin the tasks you use with the `trust-tasks` CLI, generate them with `@openvtc/trust-tasks-gen`, and import the runtime from `@openvtc/trust-tasks/runtime` (GETTING-STARTED.md). */
 export import KeysRename_v0_1 = _KeysRename_v0_1;
@@ -1858,6 +1867,9 @@ export import KeysShow_v0_4 = _KeysShow_v0_4;
 import * as _KeysShow_v0_5 from "./keys/show/0.5/payload.js";
 /** @deprecated The prebuilt specification modules will be removed: pin the tasks you use with the `trust-tasks` CLI, generate them with `@openvtc/trust-tasks-gen`, and import the runtime from `@openvtc/trust-tasks/runtime` (GETTING-STARTED.md). */
 export import KeysShow_v0_5 = _KeysShow_v0_5;
+import * as _KeysShow_v0_6 from "./keys/show/0.6/payload.js";
+/** @deprecated The prebuilt specification modules will be removed: pin the tasks you use with the `trust-tasks` CLI, generate them with `@openvtc/trust-tasks-gen`, and import the runtime from `@openvtc/trust-tasks/runtime` (GETTING-STARTED.md). */
+export import KeysShow_v0_6 = _KeysShow_v0_6;
 import * as _KeysSignCsr_v0_1 from "./keys/sign-csr/0.1/payload.js";
 /** @deprecated The prebuilt specification modules will be removed: pin the tasks you use with the `trust-tasks` CLI, generate them with `@openvtc/trust-tasks-gen`, and import the runtime from `@openvtc/trust-tasks/runtime` (GETTING-STARTED.md). */
 export import KeysSignCsr_v0_1 = _KeysSignCsr_v0_1;
