@@ -19,7 +19,7 @@ export interface KeysSignSSHSIGPayload {
    */
   keyOwner?: KeyOwner;
   /**
-   * Signature algorithm, as a JOSE identifier: `EdDSA` with an `ed25519` key (SSH key type `ssh-ed25519`), `ES256` with a `p256` key (`ecdsa-sha2-nistp256`), `ML-DSA-44-Ed25519` with an `mldsa44` or an `ed25519` key, which yields that key's half of the composite `ssh-mldsa44-ed25519` signature, `ML-DSA-87-ES384` with an `mldsa87` key or a P-384 ECDSA key, which yields that key's half of the composite `ssh-mldsa87-p384` signature. These are the custodian-held key types SSHSIG defines a signature for. MUST be compatible with the named key's `keyType`. Closed: an unrecognised algorithm is refused, never substituted.
+   * Signature algorithm, by its JOSE name: `EdDSA` with an `ed25519` key (SSH key type `ssh-ed25519`), `ES256` with a `p256` key (`ecdsa-sha2-nistp256`), `ML-DSA-44-Ed25519` with an `mldsa44` or an `ed25519` key, which yields that key's half of the composite `ssh-mldsa44-ed25519` signature, `ML-DSA-87-ES384` with an `mldsa87` key or a P-384 ECDSA key, which yields that key's half of the composite `ssh-mldsa87-p384` signature. A composite name selects the pair and its label; the response is one component signature, not a JOSE composite signature. MUST be compatible with the named key's `keyType`. Closed: an unrecognised algorithm is refused, never substituted.
    */
   algorithm: "EdDSA" | "ES256" | "ML-DSA-44-Ed25519" | "ML-DSA-87-ES384";
   /**
@@ -52,7 +52,7 @@ export interface KeysSignSSHSIGResponsePayload {
    */
   algorithm: "EdDSA" | "ES256" | "ML-DSA-44-Ed25519" | "ML-DSA-87-ES384";
   /**
-   * The raw signature over the SSHSIG signed data, base64url-encoded without padding: 64 bytes for `EdDSA`; for `ES256`, the 64-byte JOSE `r || s` form, which the producer re-encodes as the two SSH `mpint`s when it assembles the SSHSIG blob; for `ML-DSA-44-Ed25519`, the named key's half of the composite signature, over the composite message rather than the signed data itself: 2,420 bytes from an `mldsa44` key, 64 from an `ed25519` key; for `ML-DSA-87-ES384`, likewise: 4,627 bytes from an `mldsa87` key, the 96-byte `r || s` form from a P-384 key.
+   * The raw signature, base64url-encoded without padding, over the SSHSIG signed data or, for a composite algorithm, over the composite message: 64 bytes for `EdDSA`; for `ES256`, the 64-byte JOSE `r || s` form, which the producer re-encodes as the two SSH `mpint`s when it assembles the SSHSIG blob; for `ML-DSA-44-Ed25519`, the named key's half of the composite signature: 2,420 bytes from an `mldsa44` key, 64 from an `ed25519` key; for `ML-DSA-87-ES384`, likewise: 4,627 bytes from an `mldsa87` key, the 96-byte `r || s` form from a P-384 key.
    */
   signature: string;
   ext?: Ext;
@@ -135,7 +135,7 @@ export const PAYLOAD_SCHEMA: { readonly [key: string]: unknown } = {
         "ML-DSA-44-Ed25519",
         "ML-DSA-87-ES384"
       ],
-      "description": "Signature algorithm, as a JOSE identifier: `EdDSA` with an `ed25519` key (SSH key type `ssh-ed25519`), `ES256` with a `p256` key (`ecdsa-sha2-nistp256`), `ML-DSA-44-Ed25519` with an `mldsa44` or an `ed25519` key, which yields that key's half of the composite `ssh-mldsa44-ed25519` signature, `ML-DSA-87-ES384` with an `mldsa87` key or a P-384 ECDSA key, which yields that key's half of the composite `ssh-mldsa87-p384` signature. These are the custodian-held key types SSHSIG defines a signature for. MUST be compatible with the named key's `keyType`. Closed: an unrecognised algorithm is refused, never substituted."
+      "description": "Signature algorithm, by its JOSE name: `EdDSA` with an `ed25519` key (SSH key type `ssh-ed25519`), `ES256` with a `p256` key (`ecdsa-sha2-nistp256`), `ML-DSA-44-Ed25519` with an `mldsa44` or an `ed25519` key, which yields that key's half of the composite `ssh-mldsa44-ed25519` signature, `ML-DSA-87-ES384` with an `mldsa87` key or a P-384 ECDSA key, which yields that key's half of the composite `ssh-mldsa87-p384` signature. A composite name selects the pair and its label; the response is one component signature, not a JOSE composite signature. MUST be compatible with the named key's `keyType`. Closed: an unrecognised algorithm is refused, never substituted."
     },
     "namespace": {
       "type": "string",
@@ -216,7 +216,7 @@ export const RESPONSE_PAYLOAD_SCHEMA: { readonly [key: string]: unknown } = {
         "signature": {
           "type": "string",
           "pattern": "^[A-Za-z0-9_-]+$",
-          "description": "The raw signature over the SSHSIG signed data, base64url-encoded without padding: 64 bytes for `EdDSA`; for `ES256`, the 64-byte JOSE `r || s` form, which the producer re-encodes as the two SSH `mpint`s when it assembles the SSHSIG blob; for `ML-DSA-44-Ed25519`, the named key's half of the composite signature, over the composite message rather than the signed data itself: 2,420 bytes from an `mldsa44` key, 64 from an `ed25519` key; for `ML-DSA-87-ES384`, likewise: 4,627 bytes from an `mldsa87` key, the 96-byte `r || s` form from a P-384 key."
+          "description": "The raw signature, base64url-encoded without padding, over the SSHSIG signed data or, for a composite algorithm, over the composite message: 64 bytes for `EdDSA`; for `ES256`, the 64-byte JOSE `r || s` form, which the producer re-encodes as the two SSH `mpint`s when it assembles the SSHSIG blob; for `ML-DSA-44-Ed25519`, the named key's half of the composite signature: 2,420 bytes from an `mldsa44` key, 64 from an `ed25519` key; for `ML-DSA-87-ES384`, likewise: 4,627 bytes from an `mldsa87` key, the 96-byte `r || s` form from a P-384 key."
         },
         "ext": {
           "$ref": "#/$defs/Ext"
