@@ -1900,6 +1900,9 @@ export import KeysSignSshsig_v0_1 = _KeysSignSshsig_v0_1;
 import * as _KeysSignSshsig_v0_2 from "./keys/sign-sshsig/0.2/payload.js";
 /** @deprecated The prebuilt specification modules will be removed: pin the tasks you use with the `trust-tasks` CLI, generate them with `@openvtc/trust-tasks-gen`, and import the runtime from `@openvtc/trust-tasks/runtime` (GETTING-STARTED.md). */
 export import KeysSignSshsig_v0_2 = _KeysSignSshsig_v0_2;
+import * as _KeysSignSshsig_v0_3 from "./keys/sign-sshsig/0.3/payload.js";
+/** @deprecated The prebuilt specification modules will be removed: pin the tasks you use with the `trust-tasks` CLI, generate them with `@openvtc/trust-tasks-gen`, and import the runtime from `@openvtc/trust-tasks/runtime` (GETTING-STARTED.md). */
+export import KeysSignSshsig_v0_3 = _KeysSignSshsig_v0_3;
 import * as _KeysSign_v0_1 from "./keys/sign/0.1/payload.js";
 /** @deprecated The prebuilt specification modules will be removed: pin the tasks you use with the `trust-tasks` CLI, generate them with `@openvtc/trust-tasks-gen`, and import the runtime from `@openvtc/trust-tasks/runtime` (GETTING-STARTED.md). */
 export import KeysSign_v0_1 = _KeysSign_v0_1;
