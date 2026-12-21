@@ -222,7 +222,7 @@ class KeyRecord {
 
 /// The success response to a keys/show request. Carried in a Trust Task document whose
 /// type is https://trusttasks.org/spec/keys/show/0.3#response.
-@Deprecated('superseded by keys/show/0.5')
+@Deprecated('superseded by keys/show/0.6')
 class Response {
   const Response({
     required this.key,
@@ -250,7 +250,7 @@ class Response {
 }
 
 /// Keys Show — payload
-@Deprecated('superseded by keys/show/0.5')
+@Deprecated('superseded by keys/show/0.6')
 class Payload {
   const Payload({
     required this.keyId,
@@ -293,7 +293,7 @@ class Payload {
 /// Versions"). A deprecated version is still supported; it is removed from
 /// this package once withdrawn.
 // ignore: unnecessary_nullable_for_final_variable_declarations
-const String? deprecation = 'superseded by keys/show/0.5';
+const String? deprecation = 'superseded by keys/show/0.6';
 
 /// The Trust Task type URI this library's [Payload] is carried under.
 const String typeUri = 'https://trusttasks.org/spec/keys/show/0.3';
