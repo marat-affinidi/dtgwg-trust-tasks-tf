@@ -90,7 +90,7 @@ This specification is a **draft** ([SPEC §5.3](/SPEC.md#53-maturity-levels)). I
 
 ## Changes from 0.2
 
-- `algorithm` admits **`ML-DSA-44-Ed25519`** and **`ML-DSA-87-ES384`**, the composites SSH names `ssh-mldsa44-ed25519` and `ssh-mldsa87-p384` ([draft-ietf-sshm-composite-sigs-01](https://datatracker.ietf.org/doc/html/draft-ietf-sshm-composite-sigs-01)). A request still names one key, and the custodian returns that key's half of the composite signature: see [Composite algorithms](#composite-algorithms).
+- `algorithm` admits **`ML-DSA-44-Ed25519`**, the composite SSH names `ssh-mldsa44-ed25519` ([draft-ietf-sshm-composite-sigs-01](https://datatracker.ietf.org/doc/html/draft-ietf-sshm-composite-sigs-01)). A request still names one key, and the custodian returns that key's half of the composite signature: see [Composite algorithms](#composite-algorithms). The same draft's second composite, `ssh-mldsa87-p384`, is described but not admitted.
 - `targetFrameworkVersion` is 0.7.0 (was 0.6.0).
 - Nothing else changes. An appended enumeration value only adds, so every 0.2 document is a 0.3 document and this version declares `extends: "0.2"`. `0.2` remains published.
 
@@ -160,18 +160,9 @@ OpenSSH makes the ML-DSA half with fresh randomness, so it differs on every requ
 
 Any other `keyType` is refused under item 4. The producer assembles the SSH signature `string "ssh-mldsa44-ed25519" || string (mldsa44_sig || ed25519_sig)` and the SSH public key `string "ssh-mldsa44-ed25519" || string (mldsa44_pk || ed25519_pk)` (1,312 and 32 bytes).
 
-For `ML-DSA-87-ES384` the construction is the same with the label `COMPSIG-MLDSA87-ECDSA-P384-SHA512` in both places:
+#### Not admitted: ML-DSA-87 with ECDSA P-384
 
-```text
-M' = "CompositeAlgorithmSignatures2025" || "COMPSIG-MLDSA87-ECDSA-P384-SHA512" || 0x00 || SHA-512(M)
-```
-
-- an `mldsa87` key: ML-DSA-87 over `M'` with the context string `COMPSIG-MLDSA87-ECDSA-P384-SHA512`, 4,627 bytes;
-- a P-384 ECDSA key: ECDSA P-384 with SHA-384 over `M'` (the hash RFC 10073 §6 names; the SSH draft names none), returned in the 96-byte `r || s` form, not the DER form the JOSE draft uses.
-
-The producer assembles the SSH signature `string "ssh-mldsa87-p384" || string (mldsa87_sig || mpint r || mpint s)` and the SSH public key `string "ssh-mldsa87-p384" || string (mldsa87_pk || string Q)`, with `mldsa87_pk` 2,592 bytes and `Q` the uncompressed P-384 point, 97 bytes (`0x04 || X || Y`).
-
-[`keys/_shared`](../../_shared/0.5/key-record.schema.json) defines no P-384 `keyType` yet, so no key a custodian of this family holds can make that half, and a request naming any other key with this algorithm is refused under item 4. The value is admitted to cover both algorithms of the SSH draft. Its construction here has not been tested against any SSH implementation: OpenSSH 10.6 implements only `ssh-mldsa44-ed25519`. A custodian that serves this task is not thereby required to hold `mldsa87` or P-384 keys.
+The SSH draft defines a second composite, `ssh-mldsa87-p384`, which the JOSE draft names `ML-DSA-87-ES384`. This version does not admit it: a request naming it fails schema validation. It is the same construction with the label `COMPSIG-MLDSA87-ECDSA-P384-SHA512`, an ML-DSA-87 signature of 4,627 bytes and an ECDSA P-384 signature (RFC 10073 §6 names SHA-384 for it; the SSH draft names no hash). It is left out because [`keys/_shared`](../../_shared/0.5/key-record.schema.json) defines no P-384 `keyType`, and because no SSH implementation is available to test against: OpenSSH 10.6 implements only `ssh-mldsa44-ed25519`. A later version can admit it as its own `algorithm` value.
 
 A later version may add further composites, each as its own `algorithm` value with its own label.
 
@@ -201,7 +192,7 @@ Neither restriction is something the producer can satisfy by presenting more ide
 * **Producer.** The party requesting the signature; identified by `issuer`. For git, the program configured as `gpg.ssh.program`.
 * **Key custodian.** The party holding the private key and performing the signing; identified by `recipient`.
 * **`keyId`.** The key to sign with, as described by [`keys/show`](../../show/0.2/spec.md). Chosen by the producer from the keys it is entitled to.
-* **`algorithm`.** The signature algorithm. `EdDSA` (`ssh-ed25519`) and `ES256` (`ecdsa-sha2-nistp256`) are JOSE identifiers. The composites `ML-DSA-44-Ed25519` (`ssh-mldsa44-ed25519`) and `ML-DSA-87-ES384` (`ssh-mldsa87-p384`) are the names [draft-ietf-jose-pq-composite-sigs-07](https://datatracker.ietf.org/doc/html/draft-ietf-jose-pq-composite-sigs-07) proposes for the pair, not yet registered, and are used here only to select the pair and its label: a response carries one component signature, not a JOSE composite signature. Chosen by the producer to match the key, or, for a composite, the pair of keys the named key is one of.
+* **`algorithm`.** The signature algorithm. `EdDSA` (`ssh-ed25519`) and `ES256` (`ecdsa-sha2-nistp256`) are JOSE identifiers. The composite `ML-DSA-44-Ed25519` (`ssh-mldsa44-ed25519`) is the name [draft-ietf-jose-pq-composite-sigs-07](https://datatracker.ietf.org/doc/html/draft-ietf-jose-pq-composite-sigs-07) proposes for the pair, not yet registered, and is used here only to select the pair and its label: a response carries one component signature, not a JOSE composite signature. Chosen by the producer to match the key, or, for a composite, the pair of keys the named key is one of.
 * **`namespace`.** The SSHSIG namespace. Chosen by the producer (`git` for commits and tags); the custodian may refuse one its policy does not allow.
 * **`hashAlgorithm`.** `sha256` or `sha512`, the digest applied to the message. git uses `sha512`.
 * **`messageHash`.** The digest itself. The message never travels.
