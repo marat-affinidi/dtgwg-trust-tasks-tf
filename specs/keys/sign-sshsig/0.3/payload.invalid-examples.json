@@ -40,10 +40,10 @@
     }
   },
   {
-    "note": "A composite this version does not admit (ML-DSA-87 with P-384). Each composite is its own enumerated value with its own label; none is inferred from another.",
+    "note": "A composite this version does not admit (ML-DSA-65 with P-256). Each composite is its own enumerated value with its own label; none is inferred from another.",
     "payload": {
       "keyId": "key-1",
-      "algorithm": "ML-DSA-87-ES384",
+      "algorithm": "ML-DSA-65-ES256",
       "namespace": "git",
       "hashAlgorithm": "sha512",
       "messageHash": "ZNK6UR4HwIpHXYznMreGQrxQYoYkXyEqA9lXghSB8x0qCebX7kzmrrWkvpd-TTFuFZ7HD5DBVT80O19QxSt8FA"

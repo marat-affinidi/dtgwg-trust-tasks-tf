@@ -34,6 +34,7 @@
       "ML-DSA-44-Ed25519": "JOSE algorithm identifier (draft-ietf-jose-pq-composite-sigs; not yet in the IANA registry)",
       "ML-DSA-65": "JOSE algorithm identifier (IANA JSON Web Signature and Encryption Algorithms)",
       "ML-DSA-87": "JOSE algorithm identifier (IANA JSON Web Signature and Encryption Algorithms)",
+      "ML-DSA-87-ES384": "JOSE algorithm identifier (draft-ietf-jose-pq-composite-sigs; not yet in the IANA registry)",
       "Multikey": "W3C Controlled Identifiers",
       "None": "cookie SameSite attribute (RFC 6265bis)",
       "O": "X.500 attribute type (RFC 4514)",

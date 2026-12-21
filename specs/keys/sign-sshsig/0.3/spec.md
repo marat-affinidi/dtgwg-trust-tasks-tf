@@ -90,7 +90,7 @@ This specification is a **draft** ([SPEC §5.3](/SPEC.md#53-maturity-levels)). I
 
 ## Changes from 0.2
 
-- `algorithm` admits **`ML-DSA-44-Ed25519`**, the composite OpenSSH names `ssh-mldsa44-ed25519` ([draft-ietf-sshm-composite-sigs](https://datatracker.ietf.org/doc/draft-ietf-sshm-composite-sigs/)). A request still names one key, and the custodian returns that key's half of the composite signature: see [Composite algorithms](#composite-algorithms).
+- `algorithm` admits **`ML-DSA-44-Ed25519`** and **`ML-DSA-87-ES384`**, the composites SSH names `ssh-mldsa44-ed25519` and `ssh-mldsa87-p384` ([draft-ietf-sshm-composite-sigs](https://datatracker.ietf.org/doc/draft-ietf-sshm-composite-sigs/)). A request still names one key, and the custodian returns that key's half of the composite signature: see [Composite algorithms](#composite-algorithms).
 - `targetFrameworkVersion` is 0.7.0 (was 0.6.0).
 - Nothing else changes. An appended enumeration value only adds, so every 0.2 document is a 0.3 document and this version declares `extends: "0.2"`. `0.2` remains published.
 
@@ -156,7 +156,20 @@ M' = "CompositeAlgorithmSignatures2025" || "COMPSIG-MLDSA44-Ed25519-SHA512" || 0
 
 Any other `keyType` is refused under item 4. The producer assembles the SSH signature `string "ssh-mldsa44-ed25519" || string (mldsa44_sig || ed25519_sig)` and the SSH public key `string "ssh-mldsa44-ed25519" || string (mldsa44_pk || ed25519_pk)` (1,312 and 32 bytes).
 
-A later version may add further composites (`ssh-mldsa87-p384`, say), each as its own `algorithm` value with its own label.
+For `ML-DSA-87-ES384` the construction is the same with the label `COMPSIG-MLDSA87-ECDSA-P384-SHA512` in both places:
+
+```text
+M' = "CompositeAlgorithmSignatures2025" || "COMPSIG-MLDSA87-ECDSA-P384-SHA512" || 0x00 || SHA-512(M)
+```
+
+- an `mldsa87` key: ML-DSA-87 over `M'` with the context string `COMPSIG-MLDSA87-ECDSA-P384-SHA512`, 4,627 bytes;
+- a P-384 ECDSA key: ECDSA P-384 with SHA-384 over `M'`, returned in the 96-byte `r || s` form.
+
+The producer assembles the SSH signature `string "ssh-mldsa87-p384" || string (mldsa87_sig || mpint r || mpint s)` and the SSH public key `string "ssh-mldsa87-p384" || string (mldsa87_pk || string Q)`, with `mldsa87_pk` 2,592 bytes and `Q` the uncompressed P-384 point.
+
+[`keys/_shared`](../../_shared/0.5/key-record.schema.json) defines no P-384 `keyType` yet, so no key a custodian of this family holds can make that half, and a request naming any other key with this algorithm is refused under item 4. The value is admitted now so that adding the key type later needs no new version of this task. A custodian that serves this task is not thereby required to hold `mldsa87` or P-384 keys.
+
+A later version may add further composites, each as its own `algorithm` value with its own label.
 
 A custodian **SHOULD** record each request — producer, key, namespace, and the digest — in an audit trail. The signature is durable; a custodian that cannot say afterwards who asked for it has lost the only record that would distinguish authorized use from compromise.
 
